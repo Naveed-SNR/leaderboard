@@ -9,10 +9,7 @@ export function CountdownTimer() {
     seconds: 10,
   });
 
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    setMounted(true);
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
         let { days, hours, minutes, seconds } = prev;
@@ -42,33 +39,23 @@ export function CountdownTimer() {
 
   const formatNumber = (num: number) => num.toString().padStart(2, "0");
 
-  if (!mounted) {
-    return (
-      <div className="flex flex-col items-center justify-center space-y-12 opacity-0">
-        <h2 className="text-muted-foreground text-2xl tracking-widest uppercase font-semibold">
-          Leaderboard Ends In
-        </h2>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col items-center justify-center space-y-12">
-      <h2 className="text-muted-foreground text-xl md:text-2xl tracking-widest uppercase font-semibold text-center">
+    <div className="flex flex-col items-center justify-center space-y-8 md:space-y-10">
+      <h2 className="text-muted-foreground text-lg md:text-xl tracking-widest uppercase font-semibold text-center">
         Leaderboard Ends In
       </h2>
-      <div className="flex items-center space-x-4 sm:space-x-8 md:space-x-12">
+      <div className="flex items-center space-x-3 sm:space-x-6 md:space-x-10" suppressHydrationWarning>
         {[
           { label: "Days", value: timeLeft.days },
           { label: "Hours", value: timeLeft.hours },
           { label: "Minutes", value: timeLeft.minutes },
           { label: "Seconds", value: timeLeft.seconds },
         ].map((item) => (
-          <div key={item.label} className="flex flex-col items-center space-y-4 md:space-y-6">
-            <span className="text-5xl sm:text-7xl md:text-8xl xl:text-[10rem] font-black tracking-tighter text-foreground tabular-nums leading-none">
+          <div key={item.label} className="flex flex-col items-center space-y-3 md:space-y-4">
+            <span className="text-4xl sm:text-6xl md:text-7xl xl:text-[8rem] font-black tracking-tighter text-foreground tabular-nums leading-none">
               {formatNumber(item.value)}
             </span>
-            <span className="text-muted-foreground uppercase tracking-[0.1em] md:tracking-[0.2em] text-xs sm:text-sm md:text-lg font-medium">
+            <span className="text-muted-foreground uppercase tracking-[0.1em] md:tracking-[0.15em] text-[10px] sm:text-xs md:text-sm font-medium">
               {item.label}
             </span>
           </div>

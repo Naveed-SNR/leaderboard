@@ -20,7 +20,7 @@ function Avatar({ name }: { name: string }) {
 
 export function LeaderboardTable() {
   return (
-    <div className="w-full max-w-6xl mx-auto overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+    <div className="w-full max-w-6xl mx-auto overflow-hidden rounded-xl border border-border bg-card/70 backdrop-blur-md shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left border-collapse min-w-[600px]">
           <thead className="bg-muted/30 text-muted-foreground font-semibold uppercase tracking-wider text-xs border-b border-border">
